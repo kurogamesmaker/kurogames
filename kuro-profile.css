@@ -1,0 +1,276 @@
+.kuro-profile-overlay[hidden]{display:none!important}
+.kuro-profile-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,9,20,.76);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.kuro-profile-dialog{width:min(720px,100%);max-height:min(88vh,920px);overflow:auto;border:1px solid rgba(148,163,184,.24);border-radius:24px;background:linear-gradient(145deg,#101a2c 0%,#111827 55%,#17243b 100%);color:#f8fafc;box-shadow:0 30px 100px rgba(0,0,0,.5);outline:none}
+.kuro-profile-topbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-bottom:1px solid rgba(148,163,184,.15);background:rgba(16,26,44,.94);backdrop-filter:blur(14px)}
+.kuro-profile-eyebrow{display:block;color:#8db7f5;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.kuro-profile-topbar h2{margin:4px 0 0;font-size:20px;font-weight:900;letter-spacing:-.5px}
+.kuro-profile-close{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(148,163,184,.22);border-radius:12px;background:rgba(255,255,255,.05);color:#e5e7eb;font-size:26px;line-height:1;cursor:pointer}
+.kuro-profile-close:hover{background:rgba(255,255,255,.12)}
+.kuro-profile-content{padding:20px}
+.kuro-profile-loading,.kuro-profile-error,.kuro-profile-empty{padding:22px;text-align:center;border:1px dashed rgba(148,163,184,.25);border-radius:16px;color:#aebbd0;font-size:13px;line-height:1.8}
+.kuro-profile-identity{display:flex;align-items:center;gap:18px;padding:4px 0 20px}
+.kuro-profile-avatar{display:grid;place-items:center;width:104px;height:104px;flex:0 0 104px;overflow:hidden;border:1px solid rgba(148,163,184,.35);border-radius:50%;background:linear-gradient(145deg,#2a3c58,#1d2940)}
+.kuro-profile-avatar-image{display:block;width:100%;height:100%;object-fit:cover}
+.kuro-profile-avatar-fallback{color:#dbeafe;font-size:40px;font-weight:900}
+.kuro-profile-names{min-width:0}
+.kuro-profile-names h3{margin:0;color:#fff;font-size:23px;font-weight:950;overflow-wrap:anywhere}
+.kuro-profile-names p{margin:4px 0;color:#9fb5d2;font-size:13px}
+.kuro-profile-names small{display:block;margin-top:8px;color:#83a2c9;font-size:11px;overflow-wrap:anywhere}
+.kuro-profile-joined{display:block;margin-top:6px;color:#8393aa;font-size:10px}
+.kuro-profile-bio{padding:15px 17px;border:1px solid rgba(148,163,184,.17);border-radius:16px;background:rgba(255,255,255,.035)}
+.kuro-profile-bio h3,.kuro-profile-section-head h3{margin:0;color:#dce9fb;font-size:13px;font-weight:900}
+.kuro-profile-bio p{margin:9px 0 0;color:#d2d9e5;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.kuro-profile-muted{color:#8796ad}
+.kuro-profile-records{margin-top:20px}
+.kuro-profile-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.kuro-profile-section-head span{color:#8598b3;font-size:10px}
+.kuro-profile-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.kuro-profile-summary>div{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid rgba(120,163,226,.2);border-radius:14px;background:linear-gradient(135deg,rgba(56,104,170,.18),rgba(255,255,255,.035))}
+.kuro-profile-summary strong{color:#fff;font-size:22px;font-weight:950;font-variant-numeric:tabular-nums}
+.kuro-profile-summary span{color:#9aacc3;font-size:10px}
+.kuro-profile-games{display:grid;gap:10px}
+.kuro-profile-game{padding:13px;border:1px solid rgba(148,163,184,.17);border-radius:16px;background:rgba(255,255,255,.035)}
+.kuro-profile-game-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kuro-profile-game-icon{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:rgba(114,157,216,.15);font-size:19px}
+.kuro-profile-game-title{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.kuro-profile-game-title strong{color:#f1f5fb;font-size:13px;font-weight:900}
+.kuro-profile-game-title small{color:#94a6bf;font-size:10px;line-height:1.5}
+.kuro-profile-modes{display:grid;gap:6px}
+.kuro-profile-mode{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:10px;background:rgba(4,12,25,.32)}
+.kuro-profile-mode>span{flex:0 0 auto;color:#b9d5f7;font-size:10px;font-weight:850}
+.kuro-profile-mode small{color:#a6b2c4;font-size:10px;line-height:1.6;text-align:right}
+.kuro-profile-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 16px;border-top:1px solid rgba(148,163,184,.14);color:#71839b;font-size:10px}
+.kuro-profile-sns-more{padding:8px 12px;border:1px solid rgba(141,183,245,.3);border-radius:10px;background:rgba(48,104,180,.16);color:#c5ddff;font-size:11px;font-weight:850;cursor:pointer}
+.kuro-profile-sns-more[hidden]{display:none!important}
+[data-kuro-profile-self]{cursor:pointer}
+[data-kuro-profile-self]:focus-visible{outline:2px solid #78aaf0;outline-offset:4px;border-radius:8px}
+@media(max-width:600px){.kuro-profile-overlay{align-items:flex-end;padding:0}.kuro-profile-dialog{width:100%;max-height:92dvh;border-radius:22px 22px 0 0;border-bottom:0}.kuro-profile-content{padding:15px}.kuro-profile-avatar{width:82px;height:82px;flex-basis:82px}.kuro-profile-names h3{font-size:19px}.kuro-profile-summary strong{font-size:19px}.kuro-profile-footer{padding:11px 15px max(14px,env(safe-area-inset-bottom))}.kuro-profile-mode{flex-direction:column;gap:3px}.kuro-profile-mode small{text-align:left}}
+@media(prefers-reduced-motion:reduce){.kuro-profile-overlay{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+
+/* Shared social actions */
+.kuro-profile-social{margin-top:15px;padding:14px;border:1px solid rgba(148,163,184,.17);border-radius:17px;background:rgba(255,255,255,.025)}
+.kuro-profile-follow-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kuro-profile-follow-stats button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:8px 12px;border:1px solid rgba(148,163,184,.18);border-radius:12px;background:rgba(255,255,255,.035);color:#e8eef8;cursor:pointer}
+.kuro-profile-follow-stats button:hover{background:rgba(255,255,255,.09);border-color:rgba(141,183,245,.35)}
+.kuro-profile-follow-stats strong{font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.kuro-profile-follow-stats span{font-size:11px;color:#9fb0c7}
+.kuro-profile-social-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.kuro-profile-social-actions button{min-height:42px;padding:9px 12px;border:1px solid rgba(148,163,184,.26);border-radius:11px;background:rgba(255,255,255,.07);color:#eaf2ff;font-size:12px;font-weight:900;cursor:pointer}
+.kuro-profile-social-actions .kuro-profile-follow-toggle{border-color:#6b91cf;background:linear-gradient(135deg,#396fc1,#6547b9);color:#fff}
+.kuro-profile-social-actions button:hover{filter:brightness(1.12)}
+.kuro-profile-social-actions button:disabled{opacity:.55;cursor:wait}
+.kuro-profile-own-label{margin-top:10px;text-align:center;color:#91a4bd;font-size:11px;font-weight:750}
+.kuro-profile-social-status{min-height:0;margin:7px 2px 0;color:#a9c8f1;font-size:10px;line-height:1.5}
+.kuro-profile-social-status:empty{display:none}
+.kuro-profile-social-panel{margin-top:12px;padding-top:12px;border-top:1px solid rgba(148,163,184,.14)}
+.kuro-profile-social-panel[hidden]{display:none!important}
+.kuro-profile-list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;color:#e8eef8;font-size:12px}
+.kuro-profile-list-close,.kuro-profile-chat-head-actions button{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(148,163,184,.22);border-radius:9px;background:rgba(255,255,255,.05);color:#e5edf8;font-size:18px;cursor:pointer}
+.kuro-profile-list-items{display:grid;gap:5px;max-height:280px;overflow:auto}
+.kuro-profile-list-user{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.035);color:#f1f5fb;text-align:left;cursor:pointer}
+.kuro-profile-list-user:hover{border-color:rgba(141,183,245,.25);background:rgba(255,255,255,.08)}
+.kuro-profile-list-avatar{display:grid;place-items:center;width:36px;height:36px;flex:0 0 36px;overflow:hidden;border-radius:50%;object-fit:cover;background:#293b58}
+.kuro-profile-list-fallback{color:#dceaff;font-size:15px;font-weight:900}
+.kuro-profile-list-user>span:nth-child(2){display:grid;gap:2px;min-width:0;flex:1}
+.kuro-profile-list-user strong{overflow:hidden;color:#edf3fc;font-size:11px;text-overflow:ellipsis;white-space:nowrap}
+.kuro-profile-list-user small{overflow:hidden;color:#8fa3bf;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.kuro-profile-list-arrow{color:#88a9d6;font-size:20px}
+.kuro-profile-chat-panel{overflow:hidden;border:1px solid rgba(148,163,184,.2);border-radius:14px;background:rgba(2,8,20,.28)}
+.kuro-profile-chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid rgba(148,163,184,.15)}
+.kuro-profile-chat-head>div:first-child{display:grid;gap:2px;min-width:0}
+.kuro-profile-chat-head strong{color:#edf4ff;font-size:12px}
+.kuro-profile-chat-head small{overflow:hidden;color:#8fa3bf;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.kuro-profile-chat-head-actions{display:flex;gap:6px}
+.kuro-profile-chat-messages{display:flex;flex-direction:column;gap:8px;min-height:110px;max-height:270px;overflow:auto;padding:11px}
+.kuro-profile-chat-empty{margin:auto;color:#8798af;font-size:11px;text-align:center;line-height:1.7}
+.kuro-profile-chat-line{display:flex;width:100%}
+.kuro-profile-chat-line.is-mine{justify-content:flex-end}
+.kuro-profile-chat-line.is-peer{justify-content:flex-start}
+.kuro-profile-chat-bubble{max-width:min(86%,440px);padding:8px 10px;border:1px solid rgba(148,163,184,.16);border-radius:12px;background:rgba(255,255,255,.07)}
+.kuro-profile-chat-line.is-mine .kuro-profile-chat-bubble{border-color:rgba(115,157,230,.35);background:rgba(57,111,193,.24)}
+.kuro-profile-chat-bubble p{margin:0;color:#e4ebf5;font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+.kuro-profile-chat-bubble time{display:block;margin-top:4px;color:#8496b0;font-size:9px;text-align:right}
+.kuro-profile-chat-form{display:flex;gap:7px;padding:9px;border-top:1px solid rgba(148,163,184,.14)}
+.kuro-profile-chat-form input{min-width:0;flex:1;height:38px;padding:0 10px;border:1px solid rgba(148,163,184,.22);border-radius:10px;outline:none;background:rgba(2,8,20,.38);color:#f1f5f9;font-size:11px}
+.kuro-profile-chat-form input:focus{border-color:#78aaf0}
+.kuro-profile-chat-form button{padding:0 13px;border:0;border-radius:10px;background:#4e82d0;color:#fff;font-size:11px;font-weight:900;cursor:pointer}
+.kuro-profile-chat-form button:disabled{opacity:.55;cursor:wait}
+.kuro-profile-chat-note{margin:0;padding:0 10px 9px;color:#8396b0;font-size:9px;line-height:1.5}
+@media(max-width:600px){
+ .kuro-profile-social{padding:11px}
+ .kuro-profile-follow-stats button{min-height:44px;gap:6px}
+ .kuro-profile-follow-stats strong{font-size:17px}
+ .kuro-profile-follow-stats span{font-size:10px}
+ .kuro-profile-chat-messages{max-height:220px}
+}
+
+
+/* Compact profile header: social controls stay to the right of the identity. */
+.kuro-profile-identity{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:4px 0 16px}
+.kuro-profile-identity-main{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
+.kuro-profile-identity .kuro-profile-avatar{width:82px;height:82px;flex-basis:82px}
+.kuro-profile-identity .kuro-profile-avatar-fallback{font-size:32px}
+.kuro-profile-names h3{font-size:21px;line-height:1.35}
+.kuro-profile-names p{margin:3px 0;font-size:12px}
+.kuro-profile-names small{margin-top:5px;font-size:10px}
+.kuro-profile-joined{margin-top:3px;font-size:9px}
+.kuro-profile-social-side{width:246px;flex:0 0 246px;margin-left:auto}
+.kuro-profile-social-side .kuro-profile-follow-stats{gap:6px}
+.kuro-profile-social-side .kuro-profile-follow-stats button{min-height:40px;padding:6px 8px;gap:5px}
+.kuro-profile-social-side .kuro-profile-follow-stats strong{font-size:17px}
+.kuro-profile-social-side .kuro-profile-follow-stats span{font-size:10px}
+.kuro-profile-social-side .kuro-profile-social-actions{gap:6px;margin-top:7px}
+.kuro-profile-social-side .kuro-profile-social-actions button{min-height:38px;padding:7px 8px;font-size:11px}
+.kuro-profile-social-side .kuro-profile-own-label{margin-top:7px}
+.kuro-profile-social-side .kuro-profile-social-status{margin-top:4px}
+.kuro-profile-social-panel-wide{margin-top:10px}
+.kuro-profile-summary-compact{gap:7px;margin-bottom:9px}
+.kuro-profile-summary-compact>div{gap:2px;padding:8px 10px;border-radius:10px}
+.kuro-profile-summary-compact strong{font-size:17px}
+.kuro-profile-summary-compact span{font-size:9px}
+.kuro-profile-games-compact{gap:0;border-top:1px solid rgba(148,163,184,.15)}
+.kuro-profile-game-compact{padding:8px 2px;border:0;border-bottom:1px solid rgba(148,163,184,.15);border-radius:0;background:transparent}
+.kuro-profile-game-line{display:flex;align-items:center;gap:9px;min-height:34px}
+.kuro-profile-game-compact .kuro-profile-game-icon{width:28px;height:28px;flex-basis:28px;border-radius:8px;font-size:15px}
+.kuro-profile-game-name{min-width:95px;flex:0 1 145px;color:#edf3fc;font-size:11px;font-weight:850;overflow-wrap:anywhere}
+.kuro-profile-game-total{min-width:0;flex:1;color:#a9b8cc;font-size:10px;line-height:1.45;text-align:right}
+.kuro-profile-game-details{flex:0 0 auto;color:#b5d0f3;font-size:10px}
+.kuro-profile-game-details summary{padding:5px 7px;border:1px solid rgba(148,163,184,.2);border-radius:8px;cursor:pointer;white-space:nowrap;list-style:none}
+.kuro-profile-game-details summary::-webkit-details-marker{display:none}
+.kuro-profile-game-details summary::after{content:"＋";margin-left:5px;color:#8faed8}
+.kuro-profile-game-details[open] summary::after{content:"－"}
+.kuro-profile-mode-list{display:grid;gap:4px;min-width:min(390px,68vw);margin-top:6px;padding:7px;border-radius:9px;background:rgba(4,12,25,.38)}
+.kuro-profile-mode-compact{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:4px 2px;border-bottom:1px solid rgba(148,163,184,.1)}
+.kuro-profile-mode-compact:last-child{border-bottom:0}
+.kuro-profile-mode-compact b{flex:0 0 auto;color:#b9d5f7;font-size:9px;font-weight:850}
+.kuro-profile-mode-compact span{color:#a6b2c4;font-size:9px;line-height:1.5;text-align:right}
+@media(max-width:600px){
+ .kuro-profile-identity{align-items:stretch;flex-direction:column;gap:12px}
+ .kuro-profile-identity-main{gap:12px}
+ .kuro-profile-identity .kuro-profile-avatar{width:68px;height:68px;flex-basis:68px}
+ .kuro-profile-identity .kuro-profile-avatar-fallback{font-size:27px}
+ .kuro-profile-names h3{font-size:18px}
+ .kuro-profile-social-side{width:100%;flex:0 0 auto;margin:0}
+ .kuro-profile-social-side .kuro-profile-follow-stats{max-width:340px}
+ .kuro-profile-social-side .kuro-profile-social-actions{max-width:440px}
+ .kuro-profile-summary-compact>div{padding:7px 8px}
+ .kuro-profile-summary-compact strong{font-size:15px}
+ .kuro-profile-game-line{gap:6px;flex-wrap:wrap}
+ .kuro-profile-game-name{min-width:0;flex:1 1 90px;font-size:10px}
+ .kuro-profile-game-total{order:4;flex:1 0 calc(100% - 38px);margin-left:34px;text-align:left;font-size:9px}
+ .kuro-profile-game-details{margin-left:auto}
+ .kuro-profile-mode-list{min-width:0;width:min(88vw,420px)}
+ .kuro-profile-mode-compact{gap:8px}
+ .kuro-profile-mode-compact b,.kuro-profile-mode-compact span{font-size:9px}
+}
+
+
+/* Always-visible game records table */
+.kuro-profile-table-wrap{width:100%;max-width:100%;overflow-x:auto;border:1px solid rgba(148,163,184,.17);border-radius:11px;background:rgba(2,8,20,.2);-webkit-overflow-scrolling:touch}
+.kuro-profile-record-table{width:100%;min-width:660px;border-collapse:separate;border-spacing:0;color:#dce6f4;font-size:11px}
+.kuro-profile-record-table th{padding:9px 10px;background:rgba(100,130,170,.13);color:#a9bed9;font-size:10px;font-weight:850;text-align:left;white-space:nowrap;border-bottom:1px solid rgba(148,163,184,.18)}
+.kuro-profile-record-table td{padding:8px 10px;border-bottom:1px solid rgba(148,163,184,.1);vertical-align:middle;white-space:nowrap}
+.kuro-profile-record-table tbody tr:last-child td{border-bottom:0}
+.kuro-profile-record-table tbody tr:hover{background:rgba(148,163,184,.055)}
+.kuro-profile-table-game{display:flex;align-items:center;gap:8px;min-width:130px}
+.kuro-profile-table-game strong{max-width:170px;overflow:hidden;color:#eef4fc;font-size:11px;font-weight:850;text-overflow:ellipsis}
+.kuro-profile-table-icon-image,.kuro-profile-table-icon-fallback{display:inline-flex;width:27px;height:27px;flex:0 0 27px;align-items:center;justify-content:center;overflow:hidden;border-radius:7px;background:rgba(148,163,184,.12);object-fit:cover;font-size:15px}
+.kuro-profile-table-mode{color:#b7c7dc}
+.kuro-profile-table-number{color:#cbd8e8;text-align:right;font-variant-numeric:tabular-nums}
+.kuro-profile-table-best{color:#a9d0ff;font-weight:850;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:600px){
+ .kuro-profile-record-table{min-width:620px;font-size:10px}
+ .kuro-profile-record-table th{padding:8px 9px;font-size:9px}
+ .kuro-profile-record-table td{padding:7px 9px}
+ .kuro-profile-table-game{min-width:112px;gap:6px}
+ .kuro-profile-table-game strong{max-width:120px;font-size:10px}
+ .kuro-profile-table-icon-image,.kuro-profile-table-icon-fallback{width:24px;height:24px;flex-basis:24px}
+}
+
+
+/* Public KURO COIN balance in the shared profile modal */
+.kuro-profile-coin-balance{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 20px;padding:13px 16px;border:1px solid rgba(224,184,91,.35);border-radius:15px;background:linear-gradient(115deg,rgba(143,104,35,.19),rgba(255,255,255,.035) 72%);box-shadow:inset 0 1px rgba(255,255,255,.035)}
+.kuro-profile-coin-copy{display:flex;align-items:center;gap:11px;min-width:0}
+.kuro-profile-coin-icon{display:grid;place-items:center;width:37px;height:37px;flex:0 0 37px;border:1px solid rgba(232,190,94,.28);border-radius:11px;background:rgba(226,180,76,.12);font-size:20px}
+.kuro-profile-coin-copy strong{display:block;color:#f5dfab;font-size:11px;font-weight:950;letter-spacing:.08em}
+.kuro-profile-coin-copy small{display:block;margin-top:3px;color:#aebbd0;font-size:9px}
+.kuro-profile-coin-value{color:#ffdc83;font-size:clamp(19px,3.4vw,24px);font-weight:1000;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.kuro-profile-coin-balance{margin-bottom:16px;padding:11px 13px}.kuro-profile-coin-icon{width:34px;height:34px;flex-basis:34px}}
+
+/* KURO STORE equipped profile cosmetics */
+.kuro-profile-custom-theme{--kuro-profile-accent:#83b5ff;--kuro-profile-accent-soft:rgba(85,145,228,.18)}
+.kuro-profile-theme-neon{--kuro-profile-accent:#d68aff;--kuro-profile-accent-soft:rgba(190,95,255,.22)}
+.kuro-profile-theme-classic{--kuro-profile-accent:#b8c7db;--kuro-profile-accent-soft:rgba(120,145,175,.18)}
+.kuro-profile-custom-theme .kuro-profile-identity{position:relative;isolation:isolate}
+.kuro-profile-custom-theme .kuro-profile-names h3{color:var(--kuro-profile-accent)}
+.kuro-profile-custom-theme .kuro-profile-avatar{position:relative;border-color:var(--kuro-profile-accent);box-shadow:0 0 0 4px var(--kuro-profile-accent-soft),0 0 24px var(--kuro-profile-accent-soft)}
+.kuro-profile-avatar.kuro-profile-frame-common{border:3px solid #bac7d8}
+.kuro-profile-avatar.kuro-profile-frame-rare{border:3px solid #65aaff;box-shadow:0 0 0 4px rgba(65,155,255,.18),0 0 26px rgba(65,155,255,.32)}
+.kuro-profile-avatar.kuro-profile-frame-epic{border:3px solid #bd80ff;box-shadow:0 0 0 4px rgba(189,128,255,.2),0 0 28px rgba(189,128,255,.42)}
+.kuro-profile-avatar.kuro-profile-frame-legendary{border:3px solid #ffc45e;box-shadow:0 0 0 4px rgba(255,196,94,.2),0 0 30px rgba(255,196,94,.5)}
+.kuro-profile-avatar-item{font-size:48px}
+.kuro-profile-cosmetic-banner{position:relative;min-height:66px;margin:0 0 12px;padding:12px 16px;display:flex;align-items:center;gap:11px;overflow:hidden;border:1px solid rgba(148,163,184,.24);border-radius:15px;background:linear-gradient(105deg,#30234a,#1c2943);background-size:cover;background-position:center}
+.kuro-profile-cosmetic-banner-icon{font-size:27px;filter:drop-shadow(0 3px 8px #0007)}
+.kuro-profile-cosmetic-banner small{display:block;color:#c1b4dc;font-size:8px;letter-spacing:1.4px;font-weight:950}
+.kuro-profile-cosmetic-banner strong{display:block;margin-top:3px;color:#fff;font-size:12px}
+.kuro-profile-cosmetic-strip{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.kuro-profile-cosmetic-chip{display:inline-flex;align-items:center;gap:5px;min-height:27px;padding:4px 8px;border:1px solid rgba(148,163,184,.2);border-radius:999px;background:var(--kuro-profile-accent-soft);color:#e7eaf2;font-size:9px;font-weight:850}
+.kuro-profile-cosmetic-chip>span{font-size:13px}
+.kuro-profile-custom-theme .kuro-profile-bio{border-color:var(--kuro-profile-accent-soft)}
+
+.kuro-profile-theme-rare{--kuro-profile-accent:#74b8ff;--kuro-profile-accent-soft:rgba(80,160,255,.2)}
+.kuro-profile-theme-epic{--kuro-profile-accent:#c08cff;--kuro-profile-accent-soft:rgba(185,110,255,.22)}
+.kuro-profile-theme-legendary{--kuro-profile-accent:#ffcb70;--kuro-profile-accent-soft:rgba(255,190,75,.22)}
+.kuro-profile-background-midnight{background-image:linear-gradient(105deg,#141d3a,#233d64 70%,#17233f)!important}
+.kuro-profile-background-cyber{background-image:linear-gradient(105deg,#341452,#241c52 54%,#153d61)!important}
+.kuro-profile-background-rare{background-image:linear-gradient(105deg,#152b51,#264e7d)!important}
+.kuro-profile-background-epic{background-image:linear-gradient(105deg,#33134e,#583279)!important}
+.kuro-profile-background-legendary{background-image:linear-gradient(105deg,#4b2c17,#73501c)!important}
+
+/* KuroGames level / XP badge */
+.kuro-profile-name-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kuro-profile-level-badge{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid rgba(167,139,250,.5);border-radius:8px;background:linear-gradient(135deg,rgba(109,73,216,.38),rgba(59,130,246,.25));color:#e6ddff;font-size:11px;font-weight:950;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.kuro-profile-level-progress{display:grid;gap:5px;max-width:290px;margin-top:7px;color:#a9b8cc}
+.kuro-profile-level-progress>div{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:9px;line-height:1.3;font-variant-numeric:tabular-nums}
+.kuro-profile-level-progress small{color:#8297b4;font-size:9px}
+.kuro-profile-level-progress>i{display:block;height:5px;overflow:hidden;border-radius:99px;background:rgba(148,163,184,.18);font-style:normal}
+.kuro-profile-level-progress>i>b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7c5cff,#49b8ff)}
+@media(max-width:600px){.kuro-profile-level-progress{max-width:230px}}
+
+/* KuroGames XP award toast and level-up effect */
+.kuro-level-xp-toast{position:fixed;z-index:2147483000;right:18px;bottom:22px;display:flex;align-items:center;gap:11px;min-width:185px;padding:12px 16px;border:1px solid rgba(143,115,255,.46);border-radius:14px;background:linear-gradient(130deg,#17152b,#18283b);color:#f4f2ff;box-shadow:0 14px 42px rgba(10,12,28,.34);opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease}
+.kuro-level-xp-toast.is-visible{opacity:1;transform:translateY(0)}
+.kuro-level-xp-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(139,92,246,.22);color:#c4b5fd;font-size:20px}
+.kuro-level-xp-toast>span:last-child{display:grid;gap:1px}.kuro-level-xp-toast small{color:#9daac2;font-size:9px;font-weight:800;letter-spacing:.12em}.kuro-level-xp-toast strong{color:#c4b5fd;font-size:17px;line-height:1.2;font-weight:900}
+.kuro-level-up-overlay{position:fixed;z-index:2147483001;inset:0;display:grid;place-items:center;padding:20px;background:rgba(8,12,24,.72);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .22s ease}
+.kuro-level-up-overlay.is-visible{opacity:1;pointer-events:auto}
+.kuro-level-up-card{position:relative;display:grid;justify-items:center;gap:10px;width:min(370px,100%);padding:30px 24px 24px;border:1px solid rgba(167,139,250,.55);border-radius:22px;background:radial-gradient(circle at 50% 0%,rgba(124,92,255,.28),transparent 48%),#111827;color:#f8f7ff;box-shadow:0 24px 90px rgba(0,0,0,.48);transform:translateY(12px) scale(.97);transition:transform .24s ease}
+.kuro-level-up-overlay.is-visible .kuro-level-up-card{transform:translateY(0) scale(1)}
+.kuro-level-up-spark{font-size:38px;line-height:1;color:#c4b5fd;text-shadow:0 0 28px rgba(167,139,250,.8);animation:kuroLevelSpark 1.5s ease-in-out infinite}
+.kuro-level-up-card>small{font-size:10px;font-weight:900;letter-spacing:.2em;color:#a5b4fc}
+.kuro-level-up-card h2{margin:0;font-size:29px;letter-spacing:.06em;background:linear-gradient(90deg,#d8b4fe,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kuro-level-up-change{margin:4px 0 0;font-size:23px;font-weight:900;font-variant-numeric:tabular-nums}
+.kuro-level-up-caption{font-size:12px;color:#a6b2c7}
+.kuro-level-up-close{margin-top:10px;min-width:120px;padding:10px 18px;border:0;border-radius:10px;background:#8b5cf6;color:white;font:inherit;font-weight:800;cursor:pointer}
+@keyframes kuroLevelSpark{0%,100%{transform:scale(.94) rotate(-8deg)}50%{transform:scale(1.12) rotate(8deg)}}
+@media(max-width:600px){.kuro-level-xp-toast{right:12px;bottom:14px}.kuro-level-up-card{padding:26px 18px 20px}}
+@media(prefers-reduced-motion:reduce){.kuro-level-xp-toast,.kuro-level-up-overlay,.kuro-level-up-card{transition:none}.kuro-level-up-spark{animation:none}}
+
+/* Store Studio cosmetics: actual product artwork and extra profile slots */
+.kuro-profile-avatar.kuro-profile-frame-image{position:relative;overflow:visible;border-color:transparent;box-shadow:none}
+.kuro-profile-avatar.kuro-profile-frame-image::after{content:"";position:absolute;inset:-8px;z-index:3;pointer-events:none;background-image:var(--kuro-profile-frame-image);background-repeat:no-repeat;background-position:center;background-size:contain}
+.kuro-profile-extra-banner{min-height:62px;margin:0 0 12px;padding:12px 15px;display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;border:1px solid rgba(148,163,184,.24);border-radius:14px;background:linear-gradient(110deg,#2d2448,#1d2d49);background-position:center;background-size:cover}
+.kuro-profile-extra-banner small{color:#d6c5f4;font-size:8px;font-weight:950;letter-spacing:1.4px}
+.kuro-profile-extra-banner strong{color:#fff;font-size:12px;font-weight:900;text-shadow:0 2px 8px #0007}
+.kuro-profile-nameplate{display:inline-flex;align-items:center;min-height:27px;padding:3px 9px;border:1px solid var(--kuro-profile-accent,#a78bfa);border-radius:8px;background:linear-gradient(100deg,var(--kuro-profile-accent-soft,rgba(167,139,250,.24)),rgba(255,255,255,.07));box-shadow:0 3px 12px rgba(0,0,0,.15)}
+
+.kuro-profile-custom-theme.kuro-profile-has-wallpaper{padding:12px;border:1px solid rgba(148,163,184,.22);border-radius:18px}
+.kuro-profile-custom-theme.kuro-profile-has-wallpaper .kuro-profile-identity{padding-top:8px}
+.kuro-profile-custom-theme.kuro-profile-has-wallpaper .kuro-profile-cosmetic-strip{padding-top:2px}
+
+.kuro-profile-avatar.kuro-profile-frame-image .kuro-profile-avatar-image{border-radius:50%}
+.kuro-profile-avatar.kuro-profile-frame-image>svg{border-radius:50%}
+.kuro-profile-avatar.kuro-profile-frame-under{overflow:visible;isolation:isolate}
+.kuro-profile-avatar.kuro-profile-frame-under::after{z-index:0}
+.kuro-profile-avatar.kuro-profile-frame-under .kuro-profile-avatar-image,.kuro-profile-avatar.kuro-profile-frame-under .kuro-profile-avatar-item,.kuro-profile-avatar.kuro-profile-frame-under>svg{position:relative;z-index:1}
