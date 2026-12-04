@@ -2177,19 +2177,24 @@ function initKuroRankingShowcase(){
     throw new Error(publishedPayload?.error||"Cloudflareから公開ゲーム一覧を取得できませんでした。");
    }
    const published=publishedPayload.data;
-   const configs=await Promise.all(published.filter(g=>g.id&&g.title).map(async game=>{try{const {data,error}=await window.kuroGamesDB.functions.invoke("kurogames-online",{body:{action:"get_config",gameId:game.id}});if(error)throw error;return data?.features?.ranking===true?game:null;}catch(err){console.debug("Ranking config skipped:",game.id,err);return null;}}));
-   const enabled=configs.filter(Boolean);
-   return (await Promise.all(enabled.map(async game=>{
+   const configured=await Promise.all(published.filter(g=>g.id&&g.title).map(async game=>{
     try{
-     const {data,error}=await window.kuroGamesDB.functions.invoke("kurogames-online",{body:{action:"leaderboard_modes",gameId:game.id}});if(error)throw error;
-     const levels=Array.isArray(data?.levels)?data.levels:[],cpuDifficulties=Array.isArray(data?.cpuDifficulties)?data.cpuDifficulties:[],showcaseConfig=data?.showcaseConfig&&typeof data.showcaseConfig==="object"?data.showcaseConfig:{modes:{}},settings=showcaseConfig.modes&&typeof showcaseConfig.modes==="object"?showcaseConfig.modes:{};
-     const baseModes=game.id===TICTACTOE_GAME_ID?TICTACTOE_RULES:(Array.isArray(data?.modes)&&data.modes.length?data.modes:["default"]);
-     const modes=baseModes.filter(m=>settings[m]?.enabled!==false).sort((a,b)=>{const ai=Number.isFinite(Number(settings[a]?.order))?Number(settings[a].order):1000+baseModes.indexOf(a),bi=Number.isFinite(Number(settings[b]?.order))?Number(settings[b].order):1000+baseModes.indexOf(b);return ai-bi;});
-     const modeGroups=buildModeGroups(modes);if(!modeGroups.length)return null;
-     const modeMetrics=data?.modeMetrics&&typeof data.modeMetrics==="object"?data.modeMetrics:{};
-     return {id:game.id,title:game.title,modeGroups,selectedGroupKey:modeGroups[0].key,selectedMode:modeGroups[0].modes[0]?.mode||"default",levels,cpuDifficulties,modeMetrics,showcaseConfig};
-    }catch(err){console.debug("Ranking modes skipped:",game.id,err);return null;}
-   }))).filter(Boolean);
+     const url=new URL("/api/kuro-d1/game-settings",location.origin);url.searchParams.set("gameId",game.id);
+     const response=await fetch(url.toString(),{method:"GET",credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}});
+     const data=await response.json().catch(()=>null);
+     if(!response.ok||!data)throw new Error(data?.error||"Cloudflare D1からランキング設定を取得できませんでした。");
+     return data.features?.ranking===true?{game,data}:null;
+    }catch(err){console.debug("Ranking config skipped:",game.id,err);return null;}
+   }));
+   const enabled=configured.filter(Boolean);
+   return enabled.map(({game,data})=>{
+    const levels=Array.isArray(data?.levels)?data.levels:[],cpuDifficulties=Array.isArray(data?.cpuDifficulties)?data.cpuDifficulties:[],showcaseConfig=data?.showcaseConfig&&typeof data.showcaseConfig==="object"?data.showcaseConfig:{modes:{}},settings=showcaseConfig.modes&&typeof showcaseConfig.modes==="object"?showcaseConfig.modes:{};
+    const baseModes=game.id===TICTACTOE_GAME_ID?TICTACTOE_RULES:(Array.isArray(data?.modes)&&data.modes.length?data.modes:["default"]);
+    const modes=baseModes.filter(m=>settings[m]?.enabled!==false).sort((a,b)=>{const ai=Number.isFinite(Number(settings[a]?.order))?Number(settings[a].order):1000+baseModes.indexOf(a),bi=Number.isFinite(Number(settings[b]?.order))?Number(settings[b].order):1000+baseModes.indexOf(b);return ai-bi;});
+    const modeGroups=buildModeGroups(modes);if(!modeGroups.length)return null;
+    const modeMetrics=data?.modeMetrics&&typeof data.modeMetrics==="object"?data.modeMetrics:{};
+    return {id:game.id,title:game.title,modeGroups,selectedGroupKey:modeGroups[0].key,selectedMode:modeGroups[0].modes[0]?.mode||"default",levels,cpuDifficulties,modeMetrics,showcaseConfig};
+   }).filter(Boolean);
   }
   try{
    games=await loadRankings();if(!games.length){showMessage("ランキング対応ゲームはまだありません。");return;}
