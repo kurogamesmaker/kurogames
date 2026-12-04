@@ -1941,12 +1941,9 @@ window.kuroGamesAvatarDisplayUrl=kuroGamesAvatarDisplayUrl;
     if(!response.ok||!payload||!Array.isArray(payload.data))throw new Error(payload&&payload.error||"Cloudflareからゲーム一覧を取得できませんでした。");
     games=payload.data;
    }catch(d1Error){
-    console.warn("KURO D1 game catalog fallback:",d1Error);
-    const db=window.kuroGamesDB;
-    if(!db)throw d1Error;
-    const result=await db.from("game_studio_games").select("id,title,description,category,categories,icon,search_aliases,tag_text,tag_style,tag_color,tag_text_color,published_at").eq("status","published").order("published_at",{ascending:false}).limit(60);
-    if(result.error)throw result.error;
-    games=result.data||[];
+    // Supabase no longer contains game_studio_games. D1 is the only catalogue source.
+    console.warn("KURO D1 game catalog unavailable:",d1Error);
+    throw d1Error;
    }
    (games||[]).filter(game=>!isRetiredGame(game)).forEach(game=>{const card=document.createElement("article");card.className="game-card";card.dataset.id="studio-"+game.id;const gameCategories=Array.isArray(game.categories)&&game.categories.length?game.categories:[game.category||"other"];card.dataset.category=game.category||gameCategories[0]||"other";card.dataset.categories=JSON.stringify(gameCategories);card.dataset.title=[game.title,game.description||"",...(Array.isArray(game.search_aliases)?game.search_aliases:[]),...latinWidthCaseVariants(game.title||""),kanaToHiragana(game.title||""),kanaToKatakana(game.title||""),kanaToRomaji(game.title||"","n"),kanaToRomaji(game.title||"","nn")].join(" ").toLowerCase();
     const link=document.createElement("a");link.className="game-open";link.href="/games/play/?id="+encodeURIComponent(game.id);
@@ -2172,8 +2169,15 @@ function initKuroRankingShowcase(){
  async function initialize(){
   if(!window.kuroGamesDB){showMessage("ランキング通信を準備できませんでした。");return;}
   async function loadRankings(){
-   const {data:published,error:gamesError}=await window.kuroGamesDB.from("game_studio_games").select("id,title,status").eq("status","published").order("published_at",{ascending:false}).limit(60);if(gamesError)throw gamesError;
-   const configs=await Promise.all((published||[]).filter(g=>g.id&&g.title).map(async game=>{try{const {data,error}=await window.kuroGamesDB.functions.invoke("kurogames-online",{body:{action:"get_config",gameId:game.id}});if(error)throw error;return data?.features?.ranking===true?game:null;}catch(err){console.debug("Ranking config skipped:",game.id,err);return null;}}));
+   const publishedResponse=await fetch("/api/kuro-d1/published-games?limit=60",{
+    method:"GET",credentials:"same-origin",cache:"no-store",headers:{Accept:"application/json"}
+   });
+   const publishedPayload=await publishedResponse.json().catch(()=>null);
+   if(!publishedResponse.ok||!Array.isArray(publishedPayload?.data)){
+    throw new Error(publishedPayload?.error||"Cloudflareから公開ゲーム一覧を取得できませんでした。");
+   }
+   const published=publishedPayload.data;
+   const configs=await Promise.all(published.filter(g=>g.id&&g.title).map(async game=>{try{const {data,error}=await window.kuroGamesDB.functions.invoke("kurogames-online",{body:{action:"get_config",gameId:game.id}});if(error)throw error;return data?.features?.ranking===true?game:null;}catch(err){console.debug("Ranking config skipped:",game.id,err);return null;}}));
    const enabled=configs.filter(Boolean);
    return (await Promise.all(enabled.map(async game=>{
     try{
@@ -2374,10 +2378,10 @@ initKuroRankingShowcase();
 })();
 </script>
 
-<script src="https://kurolab.cc.cd/service-notification-box.js?v=20261201nullguard1"></script>
+<script src="https://kurolab.cc.cd/service-notification-box.js?v=20261204d1chat-disabled1"></script>
 <script src="https://kurolab.cc.cd/usage-tracker.js"></script>
 
-<script defer src="https://kurolab.cc.cd/kuro-profile.js?v=20261126avataroverride1"></script><style id="kuro-games-topbar-mobile-fit">
+<script defer src="https://kurolab.cc.cd/kuro-profile.js?v=20261204d1chat-disabled1"></script><style id="kuro-games-topbar-mobile-fit">
 @media(max-width:680px){
  .nav{gap:4px!important}
  .brand{gap:5px!important;font-size:16px!important}
