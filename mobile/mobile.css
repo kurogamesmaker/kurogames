@@ -1,0 +1,62 @@
+/* KURO GAMES mobile-only layout. Desktop page styles remain untouched. */
+:root{--mobile-nav-height:66px}
+html,body{width:100%;min-width:0;overflow-x:hidden}
+body{padding-bottom:calc(var(--mobile-nav-height) + env(safe-area-inset-bottom) + 14px);background:#f4f7fc}
+header{height:auto;min-height:64px;position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(18px)}
+header .wrap.nav{width:100%;min-height:64px;padding:8px 13px;display:flex;flex-wrap:wrap;gap:8px 9px}
+header .brand{font-size:18px;gap:7px}
+header .mark{width:32px;height:32px;flex-basis:32px;border-radius:10px}
+header .spacer{flex:1 1 auto}
+header .search{order:20;width:100%;height:40px;flex:1 0 100%;margin:0;padding:0 12px;border-radius:13px;background:#f3f6fb}
+header .search input{display:block!important;font-size:14px}
+header .search:focus-within{width:100%;flex-basis:100%}
+header .activity-link{height:36px;width:36px;padding:0;border-radius:11px;gap:0}
+header .activity-link .activity-text{display:none}
+header .activity-link .activity-live{position:absolute;right:5px;top:5px;width:6px;height:6px}
+header .kuro-compact-nav{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;padding:0;border-radius:11px}
+header .lab:not(.kuro-compact-nav){display:none}
+header .kuro-level-topbar{order:10;max-width:100%;flex:1 1 100%;margin:0;padding:7px 10px;border-radius:11px}
+header .kuro-level-topbar-meta{gap:3px}
+header .kuro-level-topbar-remaining{font-size:9px}
+header .kuro-games-top-profile{max-width:40px;min-width:36px;padding:3px}
+header .kuro-games-top-profile-name{display:none}
+header .kuro-notification-link,header .kuro-settings-trigger{width:36px;height:36px;min-width:36px;padding:0;border-radius:11px}
+header .kuro-settings-trigger span:not(.kuro-settings-chevron){display:none}
+header .kuro-settings-chevron{display:none}
+header .kuro-coin-topbar{height:36px;padding:0 9px}
+.kuro-home-ticker-host{width:calc(100% - 24px);margin-top:10px}
+main.wrap{width:calc(100% - 24px);max-width:none}
+section.library{padding:18px 0 30px}
+.genre-toggle{width:100%;min-height:42px;justify-content:space-between;margin-bottom:10px;padding:0 13px;border-radius:12px;font-size:12px}
+.filters{gap:7px;padding:2px 0 8px}
+.filter{min-height:36px;padding:8px 12px;font-size:11px}
+.filter.fav{margin-left:0}
+.games-layout{display:flex;flex-direction:column;gap:14px}
+.ranking-showcase{order:-1;width:100%;padding:14px;border-radius:18px}
+#kuroRankingShowcase{border-radius:18px}
+#kuroRankingShowcase .rank-head h2{font-size:17px}
+#kuroRankingShowcase .rank-row{min-height:52px;padding:8px 9px}
+#kuroRankingShowcase .rank-row:nth-child(1){min-height:64px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game-card{border-radius:15px;box-shadow:0 3px 12px rgba(24,48,82,.06)}
+.game-card:hover{transform:none}
+.cover{aspect-ratio:1.12/1}
+.card-body{padding:9px 9px 10px}
+.card-body h3{font-size:12px;line-height:1.45;white-space:normal;min-height:2.8em}
+.meta{font-size:9px;gap:5px;flex-wrap:wrap}
+.type{padding:4px 6px}
+.heart{width:32px;height:32px;right:7px;top:7px}
+.play{width:32px;height:32px;right:7px;bottom:7px}
+.more{margin-top:18px;padding:14px;border-radius:14px}
+.more p{font-size:11px}
+.kuro-level-ranking{margin-top:14px}
+footer{padding:18px 0 calc(18px + env(safe-area-inset-bottom))}
+.foot{gap:8px;flex-direction:column}
+.kuro-mobile-bottom-nav{position:fixed;z-index:120;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));border-top:1px solid #e4eaf3;background:rgba(255,255,255,.97);backdrop-filter:blur(18px);box-shadow:0 -8px 24px rgba(28,48,78,.08)}
+.kuro-mobile-bottom-nav a,.kuro-mobile-bottom-nav button{min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;border-radius:11px;background:transparent;color:#718099;text-decoration:none;font:inherit;font-size:9px;font-weight:850}
+.kuro-mobile-bottom-nav a[aria-current="page"]{background:#edf4ff;color:#2878ee}
+.kuro-mobile-bottom-nav .mobile-nav-icon{font-size:18px;line-height:1}
+.kuro-mobile-bottom-nav button{cursor:pointer}
+#kuroAccountModal .kuro-account-dialog{width:min(460px,100%)}
+@media(min-width:681px){body{padding-bottom:0}.kuro-mobile-bottom-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.game-card,.kuro-mobile-bottom-nav{scroll-behavior:auto;transition:none}}
