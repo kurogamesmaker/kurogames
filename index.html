@@ -1477,6 +1477,16 @@ header .lab{padding-left:10px!important;padding-right:10px!important}
 </style>
 
 <script src="/kuro-store-public.js?v=20261128d1cosmetics"></script>
+
+<script id="kuro-mobile-entry-router">
+(function(){
+  var ua=navigator.userAgent||'';
+  var isMobile=/Android|iPhone|iPod|Windows Phone|Mobile/i.test(ua);
+  if(isMobile && !/\/mobile\/?(?:\?|#|$)/.test(location.pathname)){
+    location.replace('/mobile/'+location.search+location.hash);
+  }
+})();
+</script>
 </head>
 <body>
 <header><div class="wrap nav">
